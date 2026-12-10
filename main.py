@@ -4,6 +4,7 @@ from products import InactiveProductError
 
 
 def print_menu() -> None:
+    """Print the shop menu options."""
     print("\n   Shop Menu")
     print("   ----------")
     print("1. List all products in store")
@@ -22,10 +23,12 @@ def print_products(product_list) -> None:
 
 
 def list_products(store_obj) -> None:
+    """Print all active products of the store."""
     print_products(store_obj.get_all_products())
 
 
 def show_total(store_obj) -> None:
+    """Print the total quantity of all items in the store."""
     total = store_obj.get_total_quantity()
     print(f"Total of {total} items in store")
 
@@ -59,6 +62,11 @@ def ask_shopping_list(active_products) -> list:
 
 
 def make_order(store_obj) -> None:
+    """Collect a shopping list from the user and place the order.
+
+    Prints the total price on success or the error message if the
+    order fails.
+    """
     active_products = store_obj.get_all_products()
     if not active_products:
         print("No active products available in store.")
@@ -100,7 +108,7 @@ def start(store_obj) -> None:
 
 
 def main():
-    # setup initial stock of inventory
+    """Set up the initial stock and start the shop menu."""
     product_list = [
         products.Product("MacBook Air M2", price=1450, quantity=100),
         products.Product("Bose QuietComfort Earbuds", price=250, quantity=500),

@@ -12,7 +12,7 @@ class Store:
         self.products.append(product)
 
     def remove_product(self, product: products.Product):
-        """Remove a product from the store if it is in stock listing."""
+        """Remove a product from the store, if present."""
         if product in self.products:
             self.products.remove(product)
 
@@ -27,13 +27,19 @@ class Store:
     def order(self, shopping_list: list[tuple[products.Product, int]]) -> float:
         """Buy all (product, quantity) pairs and return the total price.
 
-        Raises ValueError if a product is not part of this store or a
-        quantity is invalid, and InactiveProductError if a product is
+        The order is all-or-nothing: if any position is invalid, nothing is
+        bought. Raises ValueError if a product is not part of this store or
+        a quantity is invalid, and InactiveProductError if a product is
         not active.
         """
-        total_price = 0.0
+        requested = {}
         for product, quantity in shopping_list:
             if product not in self.products:
                 raise ValueError("This product is not available in this store.")
-            total_price += product.buy(quantity)
-        return total_price
+            product.check_purchase(quantity)
+            requested[product] = requested.get(product, 0) + quantity
+
+        for product, quantity in requested.items():
+            product.check_purchase(quantity)
+
+        return sum(product.buy(quantity) for product, quantity in requested.items())

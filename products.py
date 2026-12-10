@@ -1,3 +1,7 @@
+class InactiveProductError(Exception):
+    """Produkt ist nicht aktiv und kann nicht gekauft werden."""
+
+
 class Product:
     def __init__(self, name: str, price: float, quantity: int):
         if not name or not name.strip():
@@ -36,7 +40,10 @@ class Product:
 
     def buy(self, quantity: int) -> float:
         if not self.active:
-            raise Exception("Das Produkt ist nicht aktiv und kann nicht gekauft werden.")
+            raise InactiveProductError(
+                "Das Produkt ist nicht aktiv und kann nicht gekauft werden."
+            )
+
         if quantity <= 0:
             raise ValueError("Die Kaufmenge muss größer als 0 sein.")
         if quantity > self.quantity:
@@ -45,7 +52,6 @@ class Product:
         total_price = float(quantity * self.price)
         self.set_quantity(self.quantity - quantity)
         return total_price
-
 
     def main(self):
         bose = Product("Bose QuietComfort Earbuds", price=250, quantity=500)

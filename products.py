@@ -1,15 +1,15 @@
 class InactiveProductError(Exception):
-    """Produkt ist nicht aktiv und kann nicht gekauft werden."""
+    """The product is not active and cannot be purchased."""
 
 
 class Product:
     def __init__(self, name: str, price: float, quantity: int):
         if not name or not name.strip():
-            raise ValueError("Der Name darf nicht leer sein.")
+            raise ValueError("The name cannot be left blank.")
         if price < 0:
-            raise ValueError("Der Preis darf nicht negativ sein.")
+            raise ValueError("The price cannot be negative.")
         if quantity < 0:
-            raise ValueError("Die Menge darf nicht negativ sein.")
+            raise ValueError("The quantity must not be negative.")
 
         self.name = name
         self.price = price
@@ -21,7 +21,7 @@ class Product:
 
     def set_quantity(self, quantity: int):
         if quantity < 0:
-            raise ValueError("Die Menge darf nicht negativ sein.")
+            raise ValueError("The quantity must not be negative.")
         self.quantity = quantity
         if self.quantity == 0:
             self.deactivate()
@@ -41,13 +41,13 @@ class Product:
     def buy(self, quantity: int) -> float:
         if not self.active:
             raise InactiveProductError(
-                "Das Produkt ist nicht aktiv und kann nicht gekauft werden."
+                "The product is not active and cannot be purchased."
             )
 
         if quantity <= 0:
-            raise ValueError("Die Kaufmenge muss größer als 0 sein.")
+            raise ValueError("The purchase quantity must be greater than 0.")
         if quantity > self.quantity:
-            raise ValueError("Nicht genügend Bestand auf Lager.")
+            raise ValueError("There isn't enough stock on hand.")
 
         total_price = float(quantity * self.price)
         self.set_quantity(self.quantity - quantity)

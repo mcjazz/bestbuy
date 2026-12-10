@@ -12,10 +12,10 @@ def print_menu() -> None:
     print("4. Quit")
 
 
-def print_products(products) -> None:
+def print_products(product_list) -> None:
     """Print a numbered list of products."""
     print("------")
-    for index, product in enumerate(products, start=1):
+    for index, product in enumerate(product_list, start=1):
         print(f"{index}. ", end="")
         product.show()
     print("------")
